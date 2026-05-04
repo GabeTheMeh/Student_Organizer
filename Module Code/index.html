@@ -1,0 +1,237 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Student Organizer</title>
+    <link rel="stylesheet" href="css/app.css">
+    <script src="js/app.js" type="module" defer></script>
+    <link rel="icon" type="image/x-icon" href="public/favicon.ico">
+</head>
+
+<body>
+    <header role="banner" id="mainHeader" class="app-header">
+        <h1>Student Organizer</h1>
+        <!-- Navigation area that only displays when logged in -->
+        <nav id="mainNavigation" aria-label="Main Application Menu" hidden>
+            <span id="currentUserLabel">Welcome, User</span>
+            <button id="navClassListBtn">Classes</button>
+            <button id="goToResetPasswordBtn">Reset Password</button>
+            <button id="navLogoutBtn">Logout</button>
+        </nav>
+
+        <p id="JokeOfTheDay"></p>
+    </header>
+
+    <main role="main" id="appMainContainer">
+
+        <!-- Authentication & Account Management -->
+
+        <!--Login Panel-->
+        <div id="loginPanel" class="panel">
+            <h2 id="loginTitle">Login</h2>
+            <p id="loginInstructions">Please enter your credentials to access your account.</p>
+            <form id="loginForm">
+                <label for="loginUsername">Username:</label>
+                <input type="text" id="loginUsername" name="loginUsername" required title="Please enter your username">
+
+                <label for="loginPassword">Password:</label>
+                <input type="password" id="loginPassword" name="loginPassword" required
+                    title="Please enter your password">
+
+                <button type="submit" id="loginSubmitBtn">Login</button>
+            </form>
+            <div class="panel-links">
+                <button id="goToCreateAccountBtn">Create Account</button>
+            </div>
+        </div>
+
+        <!--Create Account Form Panel-->
+        <div id="createAccountPanel" class="panel" hidden>
+            <h2 id="createAccountTitle">Create Account</h2>
+            <form id="createAccountForm">
+                <label for="createUsername">Username:   Must be between 3-20 Characters and contain only letters, numbers, or underscores</label>
+                <input type="text" id="createUsername" name="createUsername" required minlength="3" maxlength="20"
+                    pattern="^[a-zA-Z0-9_]+$"
+                    title="Username must be 3-20 characters and contain only letters, numbers, or underscores">
+
+                <label for="createPassword">Password: Must be at least 8 characters, include uppercase, lowercase, and a number</label>
+                <input type="password" id="createPassword" name="createPassword" required minlength="8"
+                    pattern="^(?=.*[A-Z])(?=.*[a-z])(?=.*\d).+$"
+                    title="Must be at least 8 characters, include uppercase, lowercase, and a number">
+                <label for="confirmPassword">Confirm Password:</label>
+                <input type="password" id="confirmPassword" name="confirmPassword" required
+                    title="Please confirm your password">
+
+                <label for="accountRole">Role:</label>
+                <select id="accountRole">
+                    <option value="Student">Student</option>
+                    <option value="Parent">Parent</option>
+                </select>
+
+                <button type="submit" id="createAccountSubmitBtn">Register</button>
+                <button type="button" class="cancelBtn">Cancel</button>
+            </form>
+        </div>
+
+        <!--Password Reset Form Panel-->
+        <div id="passwordResetPanel" class="panel" hidden>
+            <h2 id="resetTitle">Reset Password</h2>
+            <form id="resetPasswordForm">
+                <label for="oldPassword">Old Password:</label>
+                <input type="password" id="oldPassword" name="oldPassword" required minlength="8"
+                    pattern="^(?=.*[A-Z])(?=.*[a-z])(?=.*\d).+$"
+                    title="Must be at least 8 characters, include uppercase, lowercase, and a number">
+
+                <label for="newPassword">New Password: Must be at least 8 characters, include uppercase, lowercase, and a number</label>
+                <input type="password" id="newPassword" name="newPassword" required minlength="8"
+                    pattern="^(?=.*[A-Z])(?=.*[a-z])(?=.*\d).+$"
+                    title="Must be at least 8 characters, include uppercase, lowercase, and a number">
+
+                <label for="confirmNewPassword">Confirm New Password:</label>
+                <input type="password" id="confirmNewPassword" name="confirmNewPassword" required
+                    title="Please confirm your new password">
+
+                <button type="submit">Update Password</button>
+                <button type="button" class="cancelBtn">Cancel</button>
+            </form>
+        </div>
+
+        <!-- Application Views -->
+
+        <!--Class List Panel-->
+        <div id="classListPanel" class="panel" hidden>
+            <h2 id="classListTitle">Your Classes</h2>
+
+            <ul id="classesListContainer"></ul>
+            <button id="addClassBtn">Add Class</button>
+        </div>
+
+        <!--Class Add/Update Panel-->
+        <div id="classAddUpdatePanel" class="panel" hidden>
+            <h2 id="classFormTitle">Manage Class</h2>
+            <form id="classForm">
+                <input type="hidden" id="classIdField">
+
+                <label for="classNameInput">Class Name:     Class name must be between 2 and 100 characters</label>
+                <input type="text" id="classNameInput" name="classNameInput" minlength="2" maxlength="100" required
+                    title="Class name must be between 2 and 100 characters">
+
+                <label for="classSubjectInput">Subject:     Subject must be between 2 and 100 characters</label>
+                <input type="text" id="classSubjectInput" name="classSubjectInput" minlength="2" maxlength="100"
+                    required title="Subject must be between 2 and 100 characters">
+
+                <label for="classDescriptionInput">Description:     Must not exceed 500 Characters</label>
+                <textarea id="classDescriptionInput" name="classDescriptionInput" maxlength="500"></textarea>
+
+                <label for="classInstructorInput">Instructor:   Only letters, spaces, and periods allowed</label>
+                <input type="text" id="classInstructorInput" name="classInstructorInput" maxlength="100"
+                    pattern="^[a-zA-Z\s.]+$" title="Only letters, spaces, and periods allowed">
+
+                <label for="classStartDateInput">Start Date:    Must be Before the End Date</label>
+                <input type="date" id="classStartDateInput" name="classStartDateInput" minlength="10" maxlength="10"
+                    title="Date must be exactly 10 characters (YYYY-MM-DD)">
+
+                <label for="classEndDateInput">EndDate:     Must be After the Start Date</label>
+                <input type="date" id="classEndDateInput" name="classEndDateInput" minlength="10" maxlength="10"
+                    title="Date must be exactly 10 characters (YYYY-MM-DD)">
+
+                <label for="classStatusSelect">Status:</label>
+                <select id="classStatusSelect" required class="selectInput">
+                    <option value="Upcoming">Upcoming</option>
+                    <option value="Ongoing">Ongoing</option>
+                    <option value="Removed">Removed</option>
+                    <option value="Unavailable">Unavailable</option>
+                </select>
+
+                <button type="submit">Save Class</button>
+                <button type="button" class="cancelBtn">Cancel</button>
+            </form>
+        </div>
+
+        <!--Class Detail/Assignment List Panel-->
+        <div id="classDetailAndAssignmentListPanel" class="panel" hidden>
+
+            <h2 id="classDetailTitle">Class Details</h2>
+            <div id="classDetailsDisplay"></div>
+
+            <h3>Assignments</h3>
+            <ul id="assignmentListContainer"></ul>
+            <button id="addAssignmentBtn">Add Assignment</button>
+            <button class="backBtn">Back to Classes</button>
+        </div>
+
+        <!--Assignment Add/Update Form Panel-->
+        <div id="assignmentAddUpdatePanel" class="panel" hidden>
+            <h2 id="assignmentFormTitle">Manage Assignment</h2>
+            <form id="assignmentForm">
+                <input type="hidden" id="assignmentIdField">
+
+                <label for="assignmentNameInput">Assignment Name:   Assignment name is required and cannot exceed 100 characters</label>
+                <input type="text" id="assignmentNameInput" name="assignmentNameInput" maxlength="100" required
+                    title="Assignment name is required and cannot exceed 100 characters">
+
+                <label for="assignmentDueDateInput">Due Date:</label>
+                <input type="date" id="assignmentDueDateInput" name="assignmentDueDateInput" minlength="10"
+                    maxlength="10" title="Due date must be exactly 10 characters (YYYY-MM-DD)">
+
+                <label for="assignmentDescriptionInput">Description:    Must not exceed 500 characters</label>
+                <textarea id="assignmentDescriptionInput" name="assignmentDescriptionInput" maxlength="500"></textarea>
+
+                <label for="assignmentStatusSelect">Status:</label>
+                <select id="assignmentStatusSelect" required class="selectInput">
+                    <option value="Upcoming">Upcoming</option>
+                    <option value="Due Today">Due Today</option>
+                    <option value="OverDue">OverDue</option>
+                    <option value="Submitted">Submitted</option>
+                </select>
+
+                <button type="submit">Save Assignment</button>
+                <button type="button" class="cancelBtn">Cancel</button>
+            </form>
+        </div>
+
+        <!--Assignment Detail/Note List Panel-->
+        <div id="assignmentDetailAndNoteListPanel" class="panel" hidden>
+
+            <h2 id="assignmentDetailTitle">Assignment Details</h2>
+            <div id="assignmentDetailsDisplay"></div>
+
+            <h3>Notes</h3>
+            <ul id="noteListContainer"></ul>
+            <button id="addNoteBtn">Add Note</button>
+            <button class="backBtn">Back to Assignments</button>
+        </div>
+
+        <!--Note Add/Update Form Panel-->
+        <div id="noteAddUpdatePanel" class="panel" aria-labelledby="noteFormTitle" hidden>
+            <h2 id="noteFormTitle">Manage Note</h2>
+            <form id="noteForm">
+                <input type="hidden" id="noteIdField">
+
+                <label for="noteNameInput">Note Title:      Note title is required and cannot exceed 100 characters</label>
+                <input type="text" id="noteNameInput" name="noteNameInput" maxlength="100" required
+                    title="Note title is required and cannot exceed 100 characters">
+
+                <label for="noteDescriptionInput">Description:      Note description is required and cannot exceed 500 characters</label>
+                <textarea id="noteDescriptionInput" name="noteDescriptionInput" maxlength="500" required
+                    title="Note description is required and cannot exceed 500 characters"></textarea>
+
+                <button type="submit">Save Note</button>
+                <button type="button" class="cancelBtn">Cancel</button>
+            </form>
+        </div>
+
+        <!--Note Detail Panel-->
+        <div id="noteDetailPanel" class="panel" hidden>
+            <h2 id="noteViewTitle">Note View</h2>
+            <div id="noteDetailsDisplay"></div>
+            <button type="button" id="NoteDetailUpdate">Update</button>
+            <button type="button" id="NoteDetailDelete">Delete</button>
+            <button class="backBtn">Back to Notes</button>
+        </div>
+
+    </main>
+</body>
+</html>
